@@ -21,7 +21,7 @@ Made for friend groups trying to beat the game (or every boss) on a hardcore ser
 
 - Fabric server for Minecraft **26.4.x**, with Fabric Loader 0.20.1 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
-- For Minecraft 26.2 – 26.3.x, use [Run It Back 1.0.0](https://github.com/XeTrinity/run-it-back/releases/tag/v1.0.0)
+- For Minecraft 26.2 – 26.4, use [Run It Back 1.0.0](https://github.com/XeTrinity/run-it-back/releases/tag/v1.0.0)
 
 ## World reset: how it works
 
