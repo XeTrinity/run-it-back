@@ -1,7 +1,6 @@
 package dev.runitback.server;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.runitback.data.RunRecord;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,6 +14,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ClientInformation;
@@ -31,24 +31,24 @@ public final class TestHarness implements ModInitializer {
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, ctx, selection) -> dispatcher.register(Commands.literal("hcrtest")
 			.then(Commands.literal("damagecheck").executes(c -> DamageChecks.run(c.getSource())))
-			.then(Commands.literal("join").then(Commands.argument("name", StringArgumentType.word())
-				.executes(c -> join(c.getSource(), StringArgumentType.getString(c, "name")))))
-			.then(Commands.literal("advance").then(Commands.argument("name", StringArgumentType.word())
-				.then(Commands.argument("advancement", StringArgumentType.greedyString())
-					.executes(c -> advance(c.getSource(), StringArgumentType.getString(c, "name"), StringArgumentType.getString(c, "advancement"))))))
-			.then(Commands.literal("fall").then(Commands.argument("name", StringArgumentType.word())
-				.executes(c -> fall(c.getSource(), StringArgumentType.getString(c, "name")))))
+			.then(Commands.literal("join").then(Commands.argument("name", StringArgument.word())
+				.executes(c -> join(c.getSource(), StringArgument.getString(c, "name")))))
+			.then(Commands.literal("advance").then(Commands.argument("name", StringArgument.word())
+				.then(Commands.argument("advancement", StringArgument.greedyString())
+					.executes(c -> advance(c.getSource(), StringArgument.getString(c, "name"), StringArgument.getString(c, "advancement"))))))
+			.then(Commands.literal("fall").then(Commands.argument("name", StringArgument.word())
+				.executes(c -> fall(c.getSource(), StringArgument.getString(c, "name")))))
 			.then(Commands.literal("sidebar").executes(c -> sidebar(c.getSource())))
-			.then(Commands.literal("viewer").then(Commands.argument("name", StringArgumentType.word())
-				.executes(c -> viewer(c.getSource(), StringArgumentType.getString(c, "name")))))
-			.then(Commands.literal("as").then(Commands.argument("name", StringArgumentType.word())
-				.then(Commands.argument("command", StringArgumentType.greedyString())
-					.executes(c -> as(c.getSource(), StringArgumentType.getString(c, "name"), StringArgumentType.getString(c, "command"))))))
-			.then(Commands.literal("view").then(Commands.argument("name", StringArgumentType.word())
-				.executes(c -> view(c.getSource(), StringArgumentType.getString(c, "name")))))
-			.then(Commands.literal("dim").then(Commands.argument("name", StringArgumentType.word())
-				.then(Commands.argument("dimension", StringArgumentType.greedyString())
-					.executes(c -> dim(c.getSource(), StringArgumentType.getString(c, "name"), StringArgumentType.getString(c, "dimension"))))))
+			.then(Commands.literal("viewer").then(Commands.argument("name", StringArgument.word())
+				.executes(c -> viewer(c.getSource(), StringArgument.getString(c, "name")))))
+			.then(Commands.literal("as").then(Commands.argument("name", StringArgument.word())
+				.then(Commands.argument("command", StringArgument.greedyString())
+					.executes(c -> as(c.getSource(), StringArgument.getString(c, "name"), StringArgument.getString(c, "command"))))))
+			.then(Commands.literal("view").then(Commands.argument("name", StringArgument.word())
+				.executes(c -> view(c.getSource(), StringArgument.getString(c, "name")))))
+			.then(Commands.literal("dim").then(Commands.argument("name", StringArgument.word())
+				.then(Commands.argument("dimension", StringArgument.greedyString())
+					.executes(c -> dim(c.getSource(), StringArgument.getString(c, "name"), StringArgument.getString(c, "dimension"))))))
 			.then(Commands.literal("leaveall").executes(c -> leaveAll(c.getSource())))));
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> viewers.values().forEach(v -> server.getPlayerList().getPlayers().remove(v.player)));
 	}

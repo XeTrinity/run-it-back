@@ -19,8 +19,9 @@ Made for friend groups trying to beat the game (or every boss) on a hardcore ser
 
 ## Requirements (server side install)
 
-- Fabric server for Minecraft **26.2 – 26.3.x**
+- Fabric server for Minecraft **26.4.x**, with Fabric Loader 0.20.1 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
+- For Minecraft 26.2 – 26.3.x, use [Run It Back 1.0.0](https://github.com/XeTrinity/run-it-back/releases/tag/v1.0.0)
 
 ## World reset: how it works
 
@@ -143,9 +144,8 @@ Everything is stored in `runitback/data.json` next to your server jar, **outside
 ## Building
 
 ```bash
-./gradlew build                 # jar in build/libs, built against 26.2 (runs on 26.2 – 26.3.x)
-./gradlew build -Pmc=26.3       # compile and test against 26.3
-./gradlew runServer             # dev server in run/26.2, with the /hcrtest dev commands
+./gradlew build                 # jar in build/libs, built against 26.4 (runs on 26.4.x)
+./gradlew runServer             # dev server in run/26.4, with the /hcrtest dev commands
 ```
 
 # Disclosure

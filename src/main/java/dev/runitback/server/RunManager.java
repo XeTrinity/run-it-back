@@ -347,7 +347,7 @@ public final class RunManager implements RunTracker.Listener {
 				Text.of("RUN COMPLETE!", ChatFormatting.GOLD, ChatFormatting.BOLD),
 				Text.of("Run #" + run.number + " in " + TimeFormat.clock(run.elapsedMs) + (personalBest ? " - new best!" : ""), ChatFormatting.YELLOW)
 			);
-			playSound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F, 1.0F);
+			playSound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value(), 1.0F, 1.0F);
 		} else {
 			title(Text.of("RUN FAILED", ChatFormatting.DARK_RED, ChatFormatting.BOLD), Text.of(run.endReason == null ? "" : run.endReason, ChatFormatting.GRAY));
 			playSound(SoundEvents.WITHER_SPAWN, 1.0F, 1.0F);

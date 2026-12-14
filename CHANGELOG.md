@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- Preserve staged datapacks across failed reset retries and resume interrupted restoration.
-- Keep datapacks in archived worlds and fail safely when a world move crosses filesystems.
-- Record actual health lost after armor, enchantments and absorption, including lethal hits before the run ends.
+Minecraft 26.4.x only. Use 1.0.0 for 26.2 – 26.3.x.
+
+- Update to Minecraft 26.4, Fabric API 0.169.4+26.4 and Fabric Loader 0.20.1 (now the minimum).
+- Port `/run` commands to 26.4's command argument and suggestion types. Without this, 26.4 refuses to load the server's commands.
 
 ## 1.0.0
 
@@ -19,3 +20,9 @@ First release. Minecraft 26.2 – 26.3.x, Fabric, server-side only.
 - `/run` commands: status, deaths, splits, history, stats, leaderboard, start, end, reset, reload
 - World reset via restart (3 second countdown, `confirm` to skip the in-progress prompt), with a random, same or chosen seed; datapacks preserved; optional old-world archive
 - Options: end on first death / all dead / never, shared death, spectator on death, auto-reset, exit code for crash-only restarts
+
+Fixes made before the 1.0.0 jar was published:
+
+- Preserve staged datapacks across failed reset retries and resume interrupted restoration.
+- Keep datapacks in archived worlds and fail safely when a world move crosses filesystems.
+- Record actual health lost after armor, enchantments and absorption, including lethal hits before the run ends.

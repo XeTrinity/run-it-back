@@ -2,8 +2,6 @@ package dev.runitback.server;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import dev.runitback.RunItBack;
@@ -31,8 +29,12 @@ import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -56,47 +58,47 @@ final class RunCommands {
 			.then(Commands.literal("status").executes(safe(c -> status(c.getSource()))))
 			.then(Commands.literal("deaths")
 				.executes(safe(c -> deaths(c.getSource(), null)))
-				.then(Commands.argument("run", IntegerArgumentType.integer(1)).executes(safe(c -> deaths(c.getSource(), IntegerArgumentType.getInteger(c, "run"))))))
+				.then(Commands.argument("run", IntegerArgument.integer(1)).executes(safe(c -> deaths(c.getSource(), IntegerArgument.getInteger(c, "run"))))))
 			.then(Commands.literal("splits").executes(safe(c -> splits(c.getSource()))))
 			.then(Commands.literal("history")
 				.executes(safe(c -> history(c.getSource(), 1)))
-				.then(Commands.argument("page", IntegerArgumentType.integer(1)).executes(safe(c -> history(c.getSource(), IntegerArgumentType.getInteger(c, "page"))))))
+				.then(Commands.argument("page", IntegerArgument.integer(1)).executes(safe(c -> history(c.getSource(), IntegerArgument.getInteger(c, "page"))))))
 			.then(Commands.literal("stats")
 				.executes(safe(c -> stats(c.getSource(), c.getSource().getPlayer() == null ? null : c.getSource().getPlayer().getPlainTextName())))
-				.then(Commands.argument("player", StringArgumentType.word())
-					.suggests((c, b) -> {
+				.then(Commands.argument("player", StringArgument.word())
+					.suggests(SuggestionProviders.serverOnly((server, c, b) -> {
 						RunManager m = RunManager.get();
 						if (m != null) m.tracker().data().players.values().forEach(p -> b.suggest(p.name));
 						return b.buildFuture();
-					})
-					.executes(safe(c -> stats(c.getSource(), StringArgumentType.getString(c, "player"))))))
+					}))
+					.executes(safe(c -> stats(c.getSource(), StringArgument.getString(c, "player"))))))
 			.then(Commands.literal("leaderboard").executes(safe(c -> leaderboard(c.getSource()))))
 			.then(Commands.literal("start")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(safe(c -> start(c.getSource()))))
 			.then(Commands.literal("end")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("win").executes(safe(c -> end(c, RunStatus.WON))))
 				.then(Commands.literal("fail").executes(safe(c -> end(c, RunStatus.FAILED)))))
 			.then(Commands.literal("reset")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(safe(c -> reset(c, null, "/run reset", false)))
 				.then(Commands.literal("confirm").executes(safe(c -> reset(c, null, "/run reset", true))))
 				.then(Commands.literal("same")
 					.executes(safe(c -> reset(c, currentSeed(), "/run reset same", false)))
 					.then(Commands.literal("confirm").executes(safe(c -> reset(c, currentSeed(), "/run reset same", true)))))
 				.then(Commands.literal("seed")
-					.then(Commands.argument("seed", StringArgumentType.greedyString())
+					.then(Commands.argument("seed", StringArgument.greedyString())
 						.executes(safe(c -> {
 							// The seed takes the rest of the line (text seeds can have spaces), so "confirm" is a suffix.
-							String seed = StringArgumentType.getString(c, "seed").trim();
+							String seed = StringArgument.getString(c, "seed").trim();
 							boolean confirmed = seed.endsWith(" confirm");
 							if (confirmed) seed = seed.substring(0, seed.length() - " confirm".length()).trim();
 							return reset(c, seed, "/run reset seed " + seed, confirmed);
 						})))))
 			.then(sidebarCommand())
 			.then(Commands.literal("reload")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(safe(c -> reload(c.getSource()))))
 		);
 	}
